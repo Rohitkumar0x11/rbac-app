@@ -1,0 +1,27 @@
+<h1 mat-dialog-title>{{ data.role ? 'Edit' : 'Add' }} Role</h1>
+<div mat-dialog-content [formGroup]="form">
+  <mat-form-field>
+    <mat-label>Role Name</mat-label>
+    <input matInput formControlName="name">
+  </mat-form-field>
+
+  <div formGroupName="permissions">
+    <h3>Pages</h3>
+    <div formArrayName="pages">
+      <div *ngFor="let page of pages; let i = index">
+        <mat-checkbox [formControlName]="i">{{ page }}</mat-checkbox>
+      </div>
+    </div>
+
+    <h3>Features</h3>
+    <div formArrayName="features">
+      <div *ngFor="let feature of features; let i = index">
+        <mat-checkbox [formControlName]="i">{{ feature }}</mat-checkbox>
+      </div>
+    </div>
+  </div>
+</div>
+<div mat-dialog-actions>
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button mat-button (click)="onSave()" [disabled]="!form.valid">Save</button>
+</div>
